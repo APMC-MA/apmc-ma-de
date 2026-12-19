@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E-Mail-Signatur | APMC</title>
+<link rel="icon" href="img/favicon-32.png?v=6" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261118a">
+<style>
+  :root{--navy:#0e2a52;--brand:#154684;--ink:#1e293b;--mute:#64748b;--line:#dce6f1;--sky:#eef5fc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:48px 20px 80px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+  .top img{width:44px;height:44px}
+  .top b{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  h1{margin:0 0 8px;font-size:2.1rem;line-height:1.15;color:var(--navy)}
+  .lead{margin:0 0 32px;color:var(--mute);max-width:640px}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+  .sec{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px}
+  .sec:first-child{margin-top:0}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--navy);margin:0 0 6px}
+  label span{font-weight:400;color:var(--mute)}
+  .field{margin-bottom:14px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+  input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .hint{font-size:.78rem;color:var(--mute);margin-top:4px}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.86rem;cursor:pointer;color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .photo-opt{margin-top:12px}
+  .photo-opt[hidden]{display:none}
+  .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .faces button{border:2px solid transparent;border-radius:12px;background:var(--sky);padding:6px 4px;cursor:pointer;font:inherit;font-size:.68rem;line-height:1.2;color:var(--ink)}
+  .faces button img{display:block;width:52px;height:52px;margin:0 auto 4px;border-radius:50%}
+  .faces button[aria-pressed="true"]{border-color:var(--brand);background:#fff}
+  .drop{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:12px;cursor:pointer}
+  .drop img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--sky)}
+  .drop input{display:none}
+  .crop{margin-top:12px}
+  .crop[hidden]{display:none}
+  .crop canvas{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:0 auto;border-radius:14px;cursor:grab;touch-action:none;background:var(--sky)}
+  .crop canvas:active{cursor:grabbing}
+  .zoom{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.8rem;color:var(--mute)}
+  .zoom input{padding:0;accent-color:var(--brand)}
+  .preview{padding:32px 28px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto}
+  .mail{font-size:.85rem;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{padding:12px 18px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:600 .92rem "Hanken Grotesk",sans-serif;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .btn[hidden]{display:none}
+  .ok{display:none;margin-left:6px;align-self:center;color:#15803d;font-size:.9rem;font-weight:600}
+  .ok.on{display:inline}
+  ol{margin:8px 0 0;padding-left:20px}
+  ol li{margin:6px 0}
+  h2{margin:0 0 4px;font-size:1.05rem;color:var(--navy)}
+  .note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--sky);font-size:.85rem}
+  .note[hidden]{display:none}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><img src="img/logo-badge-sm.png" alt=""><b>Asia-Pacific Management Club</b></div>
+  <h1>Deine E-Mail-Signatur</h1>
+  <p class="lead">Daten eintragen, Foto wählen, auf „Signatur kopieren“ klicken und in Gmail einfügen. So sehen alle Mails von APMC gleich aus.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <div class="sec">Über dich</div>
+      <div class="field"><label for="name">Vor- und Nachname</label><input id="name" placeholder="z. B. Isabel Hänig"></div>
+      <div class="field"><label for="role">Rolle</label><input id="role" placeholder="z. B. Head of Marketing"><div class="hint">So, wie sie auf der Website steht.</div></div>
+
+      <div class="sec">Kontakt</div>
+      <div class="field"><label for="mail">APMC-E-Mail <span>(optional)</span></label><input id="mail" type="email" placeholder="vorname.nachname@…"></div>
+      <div class="field"><label for="phone">Telefon <span>(optional)</span></label><input id="phone" placeholder="+49 151 …"><div class="hint">Nur wenn Partner dich anrufen sollen.</div></div>
+      <div class="field"><label for="li">Dein LinkedIn <span>(optional)</span></label><input id="li" placeholder="linkedin.com/in/…"></div>
+
+      <div class="sec">Foto</div>
+      <div class="seg" id="pmode"><button type="button" data-m="none" aria-pressed="true">Logo</button><button type="button" data-m="team" aria-pressed="false">Website-Foto</button><button type="button" data-m="own" aria-pressed="false">Eigenes</button></div>
+      <div class="photo-opt" id="opt-team" hidden><div class="faces" id="faces"></div><div class="hint">Dein Porträt von der Website, schon rund zugeschnitten.</div></div>
+      <div class="photo-opt" id="opt-own" hidden>
+        <label class="drop"><img id="ownThumb" alt=""><span><b style="color:var(--navy)">Bild auswählen</b><br><span class="hint">Porträt, möglichst hell und scharf</span></span><input id="file" type="file" accept="image/*"></label>
+        <div class="crop" id="cropBox" hidden>
+          <canvas id="cropCv" width="560" height="560" aria-label="Bildausschnitt"></canvas>
+          <div class="zoom"><span>−</span><input id="zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span>+</span></div>
+          <div class="hint" style="text-align:center">Bild ziehen zum Verschieben, Regler oder Mausrad zum Zoomen.</div>
+        </div>
+      </div>
+
+      <div class="sec">Sprache</div>
+      <div class="seg" id="lang"><button type="button" data-l="de" aria-pressed="true">Deutsch</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+    </form>
+
+    <div>
+      <div class="card">
+        <h2>Vorschau</h2>
+        <p class="hint" style="margin:0 0 14px">So sieht die Signatur unter deinen Mails aus.</p>
+        <div class="preview"><div class="mail">Viele Grüße</div><div id="out"></div></div>
+        <div class="btns"><button class="btn" id="copy" type="button">Signatur kopieren</button><button class="btn ghost" id="copyHtml" type="button">HTML-Code kopieren</button><button class="btn ghost" id="dl" type="button" hidden>Foto herunterladen</button><span class="ok" id="ok">Kopiert ✓</span></div>
+        <p class="note" id="ownNote" hidden>Eigenes Foto: Gmail übernimmt eingefügte Bilder nicht immer. Fehlt es nach dem Einfügen, klick in der Signatur auf das Bild-Symbol › „Hochladen“ und wähl das heruntergeladene Foto.</p>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h2>In Gmail einfügen</h2>
+        <ol>
+          <li>Gmail öffnen, oben rechts auf das Zahnrad und „Alle Einstellungen aufrufen“.</li>
+          <li>Im Tab „Allgemein“ runter zu „Signatur“ und „Neu erstellen“, Name z. B. „APMC“.</li>
+          <li>Ins Textfeld klicken und einfügen (Cmd + V oder Strg + V).</li>
+          <li>Darunter bei „Standardsignatur“ für neue Mails und Antworten „APMC“ auswählen.</li>
+          <li>Ganz unten auf „Änderungen speichern“.</li>
+        </ol>
+        <p class="hint" style="margin-top:12px">Am Handy: In der Gmail-App gibt es nur Text-Signaturen. Dort reicht „Name · Rolle · APMC“.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="config.js?v=20261218a"></script>
+<script>
+/* Signature for Gmail: tables and inline styles only, images hosted on apmc-ma.de. Mail clients ignore <style> and web fonts. */
+const SITE = 'https://apmc-ma.de';
+const L = window.APMC_LINKS || {};
+const T = {
+  de:{uni:'Universität Mannheim', club:'Asia-Pacific Management Club e.V.'},
+  en:{uni:'University of Mannheim', club:'Asia-Pacific Management Club e.V.'}
+};
+let lang = 'de', mode = 'none', face = null, own = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const liUrl = v => { v = v.trim(); if(!v) return ''; if(!/^https?:\/\//.test(v)) v = 'https://' + v.replace(/^\/+/, ''); return /linkedin\.com\//i.test(v) ? v : ''; };
+const slug = p => p.split('/').pop().split(/[.?]/)[0];
+
+/* board first, then heads; one entry per person */
+const people = [];
+[...(window.APMC_BOARD || []), ...Object.values(window.APMC_TEAM_HEADS || {}).flat()].forEach(p => {
+  if(p.photo && !people.some(x => x.name === p.name)) people.push({name:p.name, role:p.role, img:`img/signatur/${slug(p.photo)}.png`});
+});
+
+function photoSrc(){
+  if(mode === 'team' && face) return `${SITE}/${face.img}`;
+  if(mode === 'own' && own) return own;
+  return '';
+}
+
+function signature(){
+  const name = $('name').value.trim() || 'Vorname Nachname';
+  const role = $('role').value.trim() || 'Rolle';
+  const mail = $('mail').value.trim();
+  const phone = $('phone').value.trim();
+  const li = liUrl($('li').value);
+  const t = T[lang];
+  const photo = photoSrc();
+  const f = 'font-family:Arial,Helvetica,sans-serif';
+  const row = v => `<tr><td style="${f};font-size:12px;line-height:20px;color:#334155">${v}</td></tr>`;
+  const a = 'color:#334155;text-decoration:none';
+  const contacts = [
+    phone && row(`<a href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" style="${a}">${esc(phone)}</a>`),
+    mail && row(`<a href="mailto:${esc(mail)}" style="${a}">${esc(mail)}</a>`),
+    li && row(`<a href="${esc(li)}" style="${a}">LinkedIn</a>`),
+    row(`<a href="${SITE}" style="${a}">apmc-ma.de</a>`)
+  ].filter(Boolean).join('');
+  const icon = (href, name, alt) => `<a href="${href}" style="display:inline-block;margin-right:6px;text-decoration:none"><img src="${SITE}/img/signatur/icon-${name}.png" width="20" height="20" alt="${alt}" style="display:block;border:0;width:20px;height:20px"></a>`;
+  const social = icon(L.linkedin || 'https://www.linkedin.com/company/asia-pacificmanagementclub/', 'linkedin', 'APMC auf LinkedIn')
+    + icon(L.instagram || 'https://www.instagram.com/apmc.de', 'instagram', 'APMC auf Instagram');
+  const left = photo
+    ? `<img src="${photo}" width="88" height="88" alt="${esc(name)}" style="display:block;border:0;width:88px;height:88px;border-radius:44px">`
+    : `<a href="${SITE}"><img src="${SITE}/img/signatur-logo.png" width="80" height="80" alt="APMC" style="display:block;border:0;width:80px;height:80px"></a>`;
+  const clubLine = photo
+    ? `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="padding:0 8px 0 0;vertical-align:middle"><a href="${SITE}"><img src="${SITE}/img/signatur-logo.png" width="26" height="26" alt="APMC" style="display:block;border:0;width:26px;height:26px"></a></td><td style="vertical-align:middle;${f};font-size:12px;line-height:16px;color:#0e2a52"><b>${t.club}</b><br><span style="color:#64748b">${t.uni}</span></td></tr></table>`
+    : `<div style="${f};font-size:12px;line-height:16px;color:#0e2a52"><b>${t.club}</b><br><span style="color:#64748b">${t.uni}</span></div>`;
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${f};color:#334155">
+<tr>
+<td style="padding:0 20px 0 0;vertical-align:top">${left}</td>
+<td style="padding:0 0 0 20px;border-left:1px solid #d5deea;vertical-align:top">
+<div style="${f};font-size:17px;line-height:22px;font-weight:bold;color:#0e2a52">${esc(name)}</div>
+<div style="${f};font-size:11px;line-height:18px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#154684">${esc(role)}</div>
+<div style="width:32px;height:3px;line-height:3px;font-size:1px;background:#154684;margin:10px 0 10px">&nbsp;</div>
+${clubLine}
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:10px">${contacts}</table>
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:12px"><tr><td style="font-size:0;line-height:0">${social}</td></tr></table>
+</td>
+</tr>
+</table>`;
+}
+function render(){
+  $('out').innerHTML = signature();
+  $('dl').hidden = $('ownNote').hidden = !(mode === 'own' && own);
+}
+
+/* own photo: drag to pan, slider or wheel to zoom; the circle in the editor is exactly what lands in the signature */
+let ownImg = null, cx = 0, cy = 0, zoom = 1;
+const cv = $('cropCv'), E = cv.width;
+const side = () => Math.min(ownImg.width, ownImg.height) / zoom;
+function clamp(){
+  const h = side() / 2;
+  cx = Math.min(Math.max(cx, h), ownImg.width - h);
+  cy = Math.min(Math.max(cy, h), ownImg.height - h);
+}
+function drawCrop(){
+  if(!ownImg) return;
+  clamp();
+  const sd = side(), g = cv.getContext('2d');
+  g.clearRect(0, 0, E, E);
+  g.drawImage(ownImg, cx - sd/2, cy - sd/2, sd, sd, 0, 0, E, E);
+  g.fillStyle = 'rgba(14,42,82,.6)';
+  g.beginPath(); g.rect(0, 0, E, E); g.moveTo(E - 6, E/2); g.arc(E/2, E/2, E/2 - 6, 0, Math.PI*2); g.fill('evenodd');
+  g.strokeStyle = '#fff'; g.lineWidth = 3;
+  g.beginPath(); g.arc(E/2, E/2, E/2 - 6, 0, Math.PI*2); g.stroke();
+  const S = 176, c = document.createElement('canvas'); c.width = c.height = S;
+  const o = c.getContext('2d'), r = sd * (E/2 - 6) / E;
+  o.beginPath(); o.arc(S/2, S/2, S/2, 0, Math.PI*2); o.clip();
+  o.drawImage(ownImg, cx - r, cy - r, 2*r, 2*r, 0, 0, S, S);
+  own = c.toDataURL('image/png');
+  $('ownThumb').src = own;
+  render();
+}
+function setZoom(z){ zoom = Math.min(Math.max(z, 1), 4); $('zoom').value = zoom; drawCrop(); }
+$('file').addEventListener('change', e => {
+  const file = e.target.files[0]; if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    ownImg = img; zoom = 1; $('zoom').value = 1;
+    /* portraits: start a bit above centre, where the face usually is */
+    cx = img.width / 2; cy = img.height > img.width ? img.height * 0.4 : img.height / 2;
+    $('cropBox').hidden = false; drawCrop(); URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(file);
+});
+$('zoom').addEventListener('input', e => setZoom(+e.target.value));
+cv.addEventListener('wheel', e => { if(!ownImg) return; e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.0015)); }, {passive:false});
+let drag = null;
+cv.addEventListener('pointerdown', e => { if(!ownImg) return; drag = {x:e.clientX, y:e.clientY}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if(!drag) return;
+  const k = side() / cv.getBoundingClientRect().width;
+  cx -= (e.clientX - drag.x) * k; cy -= (e.clientY - drag.y) * k;
+  drag = {x:e.clientX, y:e.clientY}; drawCrop();
+});
+['pointerup','pointercancel'].forEach(t => cv.addEventListener(t, () => drag = null));
+$('dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = own; a.download = 'apmc-signatur-foto.png'; a.click(); });
+
+/* team photos: picking one also fills empty name and role fields */
+$('faces').innerHTML = people.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false"><img src="${p.img}" alt="">${esc(p.name.split(' ')[0])}</button>`).join('');
+function pickFace(p){
+  face = p;
+  $('faces').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', people[b.dataset.i] === p));
+}
+$('faces').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+  const p = people[b.dataset.i]; pickFace(p);
+  if(!$('name').value.trim()) $('name').value = p.name;
+  if(!$('role').value.trim()) $('role').value = p.role[lang] || p.role.en;
+  render(); });
+$('name').addEventListener('input', () => { const p = people.find(x => x.name.toLowerCase() === $('name').value.trim().toLowerCase()); if(p && !face) pickFace(p); });
+
+function seg(id, key, set){
+  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; set(b.dataset[key]);
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+}
+seg('pmode', 'm', m => { mode = m; $('opt-team').hidden = m !== 'team'; $('opt-own').hidden = m !== 'own'; });
+seg('lang', 'l', l => { lang = l; });
+['name','role','mail','phone','li'].forEach(id => $(id).addEventListener('input', render));
+
+function done(){ const ok = $('ok'); ok.classList.add('on'); setTimeout(() => ok.classList.remove('on'), 2500); }
+/* rich copy, so Gmail keeps images and layout; selecting the preview is the fallback for older browsers */
+$('copy').addEventListener('click', async () => {
+  const html = signature();
+  try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type:'text/html'}), 'text/plain': new Blob([$('out').innerText], {type:'text/plain'})})]); done(); }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($('out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done(); }
+});
+$('copyHtml').addEventListener('click', async () => { try { await navigator.clipboard.writeText(signature()); done(); } catch(e){} });
+render();
+</script>
+</body>
+</html>

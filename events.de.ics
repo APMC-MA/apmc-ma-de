@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//APMC//Events//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:APMC-Events
+X-WR-CALDESC:Events des Asia-Pacific Management Club e.V.\, Universität Ma
+ nnheim
+X-WR-TIMEZONE:Europe/Berlin
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-11-06-apmc-game-night@apmc-ma.de
+DTSTAMP:20261218T151816Z
+DTSTART;TZID=Europe/Berlin:20261106T190000
+DTEND;TZID=Europe/Berlin:20261106T210000
+SUMMARY:APMC Game Night · APMC
+DESCRIPTION:Quizze und Spiele in großen und kleinen Gruppen\, neue Leute u
+ nd eine Pause vom Lernen. Bring Snacks\, Süßes oder Getränke zum Teilen
+  mit\, am besten etwas aus deiner Heimat. Danach ziehen wir gemeinsam in e
+ in paar Bars weiter. Komm mit Freund*innen oder allein\, Spielerfahrung br
+ aucht es nicht. Ort folgt.\n\nAnmeldung: https://luma.com/mveaveef\n\nhttp
+ s://apmc-ma.de/events.de.html
+LOCATION:Mannheim
+URL:https://luma.com/mveaveef
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-14-running-cocktail-city-edition@apmc-ma.de
+DTSTAMP:20261218T151816Z
+DTSTART;TZID=Europe/Berlin:20261114T190000
+DTEND;TZID=Europe/Berlin:20261114T220000
+SUMMARY:Running Cocktail – City Edition · APMC
+DESCRIPTION:Unsere erste Running Cocktail Night: Meldet euch in Zweier- ode
+ r Dreierteams an (auch Freund*innen ohne Mitgliedschaft sind willkommen). 
+ Jedes Team richtet eine Runde bei sich zu Hause aus und besucht zwei ander
+ e Stationen. Danach geht es gemeinsam in den Tiffany's Club. Anmeldeschlus
+ s: 6. November.\n\nAnmeldung: https://forms.gle/sCiBMNo8quK4kp3f8\n\nhttps
+ ://apmc-ma.de/events.de.html
+LOCATION:Mannheim
+URL:https://forms.gle/sCiBMNo8quK4kp3f8
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
