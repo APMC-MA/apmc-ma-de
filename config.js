@@ -23,8 +23,8 @@ window.APMC_LINKS = {
   onePager: {en:"materials/APMC-China-Journey-One-Pager-EN.pdf", de:"materials/APMC-China-Journey-One-Pager-DE.pdf"},   // je Sprache; zh fällt auf en zurück
   presentation: {en:"materials/APMC-Club-Presentation-EN.pdf", de:"materials/APMC-Club-Praesentation-DE.pdf"},   // ohne Preise
   cjDeck: {en:"materials/APMC-China-Journey-Pitch-Deck-German-Companies-EN.pdf", de:"materials/APMC-China-Journey-Pitch-Deck-Deutsche-Unternehmen-DE.pdf", zh:"materials/APMC-China-Journey-Pitch-Deck-Chinese-Companies-EN.pdf"},
-  imprint: "impressum.html",
-  privacy: "datenschutz.html"
+  imprint: "/impressum",
+  privacy: "/datenschutz"
 };
 
 // Partner-Logos mit Link (Datei in img/partners/ ohne .png)

@@ -28,7 +28,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:2026-11-06-apmc-game-night@apmc-ma.de
-DTSTAMP:20261219T113928Z
+DTSTAMP:20261219T114948Z
 DTSTART;TZID=Europe/Berlin:20261106T190000
 DTEND;TZID=Europe/Berlin:20261106T210000
 SUMMARY:APMC Game Night · APMC
@@ -37,7 +37,7 @@ DESCRIPTION:Quizzes and games in big and small groups\, new faces and a bre
  hing from your home country. Afterwards we head to a few bars together. Co
  me with friends or on your own\, no gaming skills required. Location to be
   announced.\n\nRegistration: https://luma.com/mveaveef\n\nhttps://apmc-ma.
- de/events.html
+ de/events
 LOCATION:Mannheim
 URL:https://luma.com/mveaveef
 STATUS:CONFIRMED
@@ -45,7 +45,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-14-running-cocktail-city-edition@apmc-ma.de
-DTSTAMP:20261219T113928Z
+DTSTAMP:20261219T114948Z
 DTSTART;TZID=Europe/Berlin:20261114T190000
 DTEND;TZID=Europe/Berlin:20261114T220000
 SUMMARY:Running Cocktail – City Edition · APMC
@@ -53,7 +53,7 @@ DESCRIPTION:Our first Running Cocktail Night: sign up in teams of two or th
  ree (friends who are not members are welcome). Each team hosts one round a
  t home and visits two other stations. Afterwards we all head to Tiffany's 
  Club. Sign-up deadline: 6 November.\n\nRegistration: https://forms.gle/sCi
- BMNo8quK4kp3f8\n\nhttps://apmc-ma.de/events.html
+ BMNo8quK4kp3f8\n\nhttps://apmc-ma.de/events
 LOCATION:Mannheim
 URL:https://forms.gle/sCiBMNo8quK4kp3f8
 STATUS:CONFIRMED

@@ -1476,14 +1476,15 @@ const LANGS = [
 let lang = 'en';
 /* Seiten mit eigener EN-, DE- und ZH-Datei (vom Build erzeugt: x.html / x.de.html / x.zh.html, <html data-page-lang>) */
 const PAGE_LANG = document.documentElement.dataset.pageLang || null;
-const VPAGES = ['index','events','teams','partners','join','jobs','conference'];
-const pageFile = (name,l) => name + (l==='en'?'':'.'+l) + '.html';
+const VPAGES = ['index','events','teams','partners','join','jobs','contact','conference'];
+// Saubere Adressen: Englisch /events, Deutsch /de/events, Chinesisch /zh/events (Startseite: / bzw. /de/, /zh/)
+const pageFile = (name,l) => name==='index' ? (l==='en' ? '/' : '/'+l+'/') : (l==='en' ? '/'+name : '/'+l+'/'+name);
 const u = p => { // interne Links in der aktuellen Sprache
-  if(!PAGE_LANG || lang==='en' || typeof p!=='string') return p;
+  if(typeof p!=='string') return p;
   const m = p.match(/^([a-z0-9-]+)\.html(#.*)?$/); if(!m || !VPAGES.includes(m[1])) return p;
-  return pageFile(m[1],lang) + (m[2]||'');
+  return pageFile(m[1], PAGE_LANG ? lang : 'en') + (m[2]||'');   // Rechtsseiten und 404 gibt es nur einmal: Links gehen auf die englischen Seiten (die Sprachweiche leitet weiter)
 };
-const localizeLinks = (root=document) => { if(!PAGE_LANG) return; $$('a[href]',root).forEach(a=>{ const h=a.getAttribute('href'), n=u(h); if(n!==h) a.setAttribute('href',n); }); };
+const localizeLinks = (root=document) => { $$('a[href]',root).forEach(a=>{ const h=a.getAttribute('href'), n=u(h); if(n!==h) a.setAttribute('href',n); }); };
 const t = k => (T[lang] && T[lang][k]) ?? T.en[k] ?? k;
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -1491,16 +1492,16 @@ const mail = (subject='') => 'mailto:' + L.email + (subject ? '?subject=' + enco
 
 /* ---------- shared header & footer ---------- */
 function chrome(){
-  const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.(de|zh)\.html$/,'.html');
+  const page = (location.pathname.replace(/^\/(de|zh)(\/|$)/,'/').split('/').pop().replace(/\.html$/,'') || 'index') + '.html';
   const nav = [['events.html','nav.events'],['teams.html','nav.teams'],['partners.html','nav.partners'],['jobs.html','nav.jobs'],['contact.html','nav.contact']];
   const h = $('#site-header');
   const main = $('main'); if(main && !main.id) main.id='main'; const mid = main ? main.id : 'main';
-  if(h) h.innerHTML = `<a class="skip" href="#${mid}" data-i18n="a11y.skip"></a><header class="nav"><div class="wrap nav__in">
+  if(h) h.innerHTML = `<a class="skip" href="${location.pathname}#${mid}" data-i18n="a11y.skip"></a><header class="nav"><div class="wrap nav__in">
     <a href="index.html" class="brand" aria-label="APMC"><img src="img/logo-128.png?v=6" alt="" width="44" height="44"><span>Asia-Pacific<br>Management Club</span></a>
     <nav class="menu" id="menu">
       ${nav.map(([u,k])=>`<a href="${u}" ${page===u?'class="cur"':''} data-i18n="${k}"></a>`).join('')}
     </nav>
-    <div class="lang" role="group" data-i18n-aria="a11y.lang">${LANGS.map(l=>`<button data-lang="${l.code}" aria-label="${l.label}" title="${l.label}">${l.flag}<span>${l.code.toUpperCase()}</span></button>`).join('')}</div>
+    <div class="lang" role="group" data-i18n-aria="a11y.lang">${LANGS.map(l=>`<button data-lang="${l.code}" aria-label="${l.label}" title="${l.label}">${l.flag.replace(/url\(#/g,'url('+location.href.split('#')[0]+'#')}<span>${l.code.toUpperCase()}</span></button>`).join('')}</div>
     <button class="burger" id="burger" data-i18n-aria="a11y.menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>`;
   const f = $('#site-footer');
@@ -1508,7 +1509,7 @@ function chrome(){
     <div><span class="foot__badge"><img src="img/logo-badge-sm.png" alt="APMC"></span><p data-i18n="ft.tag"></p></div>
     <div><h5 data-i18n="ft.pages"></h5><p>
       <a href="events.html" data-i18n="nav.events"></a><br><a href="teams.html" data-i18n="nav.teams"></a><br><a href="partners.html" data-i18n="nav.partners"></a><br><a href="jobs.html" data-i18n="nav.jobs"></a><br><a href="conference.html" data-i18n="ft.conference"></a><br><a href="join.html" data-i18n="nav.join"></a>
-      ${L.onePager?`<br><a href="${L.onePager}" target="_blank" rel="noopener" data-i18n="ft.onepager"></a>`:''}</p></div>
+      ${L.onePager?`<br><a href="${typeof L.onePager==='object'?(L.onePager[PAGE_LANG||lang]||L.onePager.en):L.onePager}" target="_blank" rel="noopener" data-i18n="ft.onepager"></a>`:''}</p></div>
     <div><h5 data-i18n="ft.contact"></h5><p>Asia-Pacific Management Club e.V.<br><span data-i18n="ft.city"></span></p>
       <p><a href="${mail()}">${L.email}</a></p></div>
     <div><h5 data-i18n="ft.follow"></h5><div class="foot__social">${socialBtns()}</div></div>
@@ -1679,7 +1680,7 @@ function renderPast(){
     const faces = (window.APMC_BOARD||[]).map(b=>`<li><img src="${b.photo}" alt="" loading="lazy" width="64" height="64"><span><b>${b.name.split(' ')[0]}</b>${b.role[lang]||b.role.en}</span></li>`).join('');
     const teams = ORG.map(([id,n])=>{
       const sub = (T[lang]&&T[lang]['tm.'+n+'.sub']) || T.en['tm.'+n+'.sub'], h=(H[id]||[])[0];
-      return `<li><a class="org__card" href="${onTeams?'#'+id:u('teams.html')+'#'+id}">
+      return `<li><a class="org__card" href="${onTeams?location.pathname+'#'+id:u('teams.html')+'#'+id}">
         <span class="org__num">0${n}</span><b class="org__name">${t('tm.'+n+'.t')}</b>
         <ul class="org__tags">${t('tm.'+n+'.tags')}</ul>
         ${sub?`<div class="org__subs"><span>${t('org.subs')}</span><ul>${sub}</ul></div>`:''}
@@ -1773,7 +1774,7 @@ function globePop(){
 }
 
 /* ---------- Meta je Sprache: Titel, Beschreibung, canonical, URL ?lang= ---------- */
-const PAGE = (location.pathname.split('/').pop() || 'index.html').replace('.html','') || 'index';
+const PAGE = (location.pathname.replace(/^\/(de|zh)(\/|$)/,'/').split('/').pop() || 'index').replace('.html','') || 'index';
 function applyMeta(){
   if(PAGE_LANG) return; // Titel und Beschreibung stehen bei Sprachseiten schon fertig im HTML
   const tt = T.en['meta.'+PAGE+'.t'] ? t('meta.'+PAGE+'.t') : null; if(tt) document.title = tt;
@@ -1783,7 +1784,7 @@ function applyMeta(){
 /* ---------- Kalender-Abo: Feed events.ics / events.de.ics (vom Build erzeugt) ---------- */
 function calSubscribe(){
   const els = $$('[data-calsub]'); if(!els.length) return;
-  const dir = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const dir = location.origin + '/';   // die Feeds liegen im Wurzelordner, auch von /de/events aus
   const feed = dir + (lang==='de' ? 'events.de.ics' : 'events.ics');
   const webcal = feed.replace(/^https?:/, 'webcal:');
   const name = encodeURIComponent('APMC Events');
