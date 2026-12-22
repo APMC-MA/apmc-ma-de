@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=6">
 <link rel="preload" href="fonts/hanken-grotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=20261118a">
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261222a">
 <script>document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.add("intro-text")},7000);</script>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="favicon.ico?v=5" sizes="any">
@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<section class="stats-band">
+<section class="stats-band stats-band--blue">
   <div class="wrap stats stats--4">
     <div><b>2021</b><span data-i18n="st.1">Gegründet</span></div>
     <div><b>250+</b><span data-i18n="st.2">Mitglieder</span></div>
@@ -92,16 +92,25 @@
 </section>
 
 <section class="block block--fade">
-  <div class="wrap narrow">
-    <div class="head rv"><div><p class="eyebrow" data-i18n="ev.eyebrow">Programm</p><h2 data-i18n="ev.title">Kommende Events</h2><p class="muted" data-i18n="ev.sub">Herbst-/Wintersemester 2026</p></div><div class="head__side"><div class="calsub" data-calsub></div><a href="/de/events" class="link" data-i18n="ev.all">Alle Events →</a></div></div>
-    <ol class="tl prog" data-timeline></ol>
+  <div class="wrap evjobs">
+    <div class="evjobs__main">
+      <div class="head rv"><div><p class="eyebrow" data-i18n="ev.eyebrow">Programm</p><h2 data-i18n="ev.title">Kommende Events</h2><p class="muted" data-i18n="ev.sub">Herbst-/Wintersemester 2026</p></div><div class="head__side"><div class="calsub" data-calsub></div><a href="/de/events" class="link" data-i18n="ev.all">Alle Events →</a></div></div>
+      <ol class="tl prog" data-timeline></ol>
+    </div>
+    <aside class="jteaser" aria-labelledby="jteaser-t">
+      <div class="jteaser__head"><p class="jteaser__k" data-i18n="nav.jobs">Job Wall</p><h2 id="jteaser-t" data-i18n="jw.t">Praktika mit Bezug zum Asien-Pazifik-Raum</h2></div>
+      <ul data-jobteaser></ul>
+      <div class="jteaser__foot"><a href="/de/jobs" class="btn btn--white" data-i18n="jw.all">Alle Stellen ansehen</a></div>
+    </aside>
   </div>
 </section>
 
-<section class="strip" aria-label="Impressions" data-i18n-aria="a11y.impressions">
-  <div class="strip__track">
-    <img src="img/events/keynote-1.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/social.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/heidelberg.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/group.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/keynote-2.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/office-visit.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/trip.webp" alt="" loading="lazy" width="347" height="260">
-    <img src="img/events/keynote-1.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/social.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/heidelberg.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/group.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/keynote-2.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/office-visit.webp" alt="" loading="lazy" width="347" height="260"><img src="img/events/trip.webp" alt="" loading="lazy" width="347" height="260">
+<section class="ptiles" aria-label="Impressions" data-i18n-aria="a11y.impressions">
+  <div class="wrap ptiles__in">
+    <a class="ptile ptile--1" href="/de/events"><img src="img/events/fmt-keynote.webp" alt="" loading="lazy" width="1100" height="833"><span class="ptile__t"><span class="ptile__k" data-i18n="im.1.k">Keynotes</span><b data-i18n="im.1.t">Fachleute über ihre Arbeit mit Asien</b></span></a>
+    <a class="ptile ptile--2" href="/de/events"><img src="img/events/fmt-office.webp" alt="" loading="lazy" width="681" height="520"><span class="ptile__t"><span class="ptile__k" data-i18n="im.2.k">Firmenbesuche</span><b data-i18n="im.2.t">Zu Gast bei Nintendo, LBBW und Commerzbank</b></span></a>
+    <a class="ptile ptile--3" href="/de/events"><img src="img/events/fmt-workshop.webp" alt="" loading="lazy" width="1100" height="833"><span class="ptile__t"><span class="ptile__k" data-i18n="im.3.k">Workshops</span><b data-i18n="im.3.t">Lebenslauf-Checks und Bewerbungstipps</b></span></a>
+    <a class="ptile ptile--4" href="/de/events"><img src="img/events/social.webp" alt="" loading="lazy" width="800" height="606"><span class="ptile__t"><span class="ptile__k" data-i18n="im.4.k">Kultur</span><b data-i18n="im.4.t">Kick-offs, Socials und Kochabende</b></span></a>
   </div>
 </section>
 
@@ -145,6 +154,6 @@
 <script src="events-luma.js?v=20261118a"></script>
 <script src="globe-data.js?v=20261118a"></script>
 <script src="globe.js?v=20261218h"></script>
-<script src="main.js?v=20261219d"></script>
+<script src="main.js?v=20261222a"></script>
 </body>
 </html>

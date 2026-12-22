@@ -122,6 +122,17 @@ en: {
   "s3.p":"Office visits, for example at Nintendo in Frankfurt or at LBBW, Commerzbank and Bank of China.",
   "s4.t":"Connect",
   "s4.p":"Language Buddies, friendships and company contacts that can lead to internships and jobs.",
+  "jw.t":"Internships with a link to the Asia-Pacific",
+  "jw.all":"See all roles",
+  "jw.until":"By",
+  "im.1.k":"Keynotes",
+  "im.1.t":"Experts on their work with Asia",
+  "im.2.k":"Office visits",
+  "im.2.t":"Behind the scenes at Nintendo, LBBW and Commerzbank",
+  "im.3.k":"Workshops",
+  "im.3.t":"CV checks and application tips",
+  "im.4.k":"Culture",
+  "im.4.t":"Kick-offs, socials and cooking nights",
   "ev.eyebrow":"Programme",
   "ev.title":"Upcoming events",
   "ev.sub":"Autumn/winter semester 2026",
@@ -609,6 +620,17 @@ de: {
   "s3.p":"Unternehmensbesuche, etwa bei Nintendo in Frankfurt oder bei LBBW, Commerzbank und Bank of China.",
   "s4.t":"Verbinden",
   "s4.p":"Language Buddies, Freundschaften und Unternehmenskontakte, aus denen Praktika und Jobs entstehen können.",
+  "jw.t":"Praktika mit Bezug zum Asien-Pazifik-Raum",
+  "jw.all":"Alle Stellen ansehen",
+  "jw.until":"Bis",
+  "im.1.k":"Keynotes",
+  "im.1.t":"Fachleute über ihre Arbeit mit Asien",
+  "im.2.k":"Firmenbesuche",
+  "im.2.t":"Zu Gast bei Nintendo, LBBW und Commerzbank",
+  "im.3.k":"Workshops",
+  "im.3.t":"Lebenslauf-Checks und Bewerbungstipps",
+  "im.4.k":"Kultur",
+  "im.4.t":"Kick-offs, Socials und Kochabende",
   "ev.eyebrow":"Programm",
   "ev.title":"Kommende Events",
   "ev.sub":"Herbst-/Wintersemester 2026",
@@ -1096,6 +1118,17 @@ zh: {
   "s3.p":"企业参访，例如法兰克福的 Nintendo，或 LBBW、Commerzbank 和中国银行。",
   "s4.t":"联结",
   "s4.p":"语言伙伴、友谊和企业人脉，可能带来实习和工作机会。",
+  "jw.t":"与亚太地区相关的实习",
+  "jw.all":"查看全部职位",
+  "jw.until":"截止",
+  "im.1.k":"主题演讲",
+  "im.1.t":"专家分享与亚洲相关的工作",
+  "im.2.k":"企业参访",
+  "im.2.t":"走进任天堂、LBBW 和德国商业银行",
+  "im.3.k":"工作坊",
+  "im.3.t":"简历指导与求职建议",
+  "im.4.k":"文化",
+  "im.4.t":"迎新、社交与烹饪之夜",
   "ev.eyebrow":"活动安排",
   "ev.title":"近期活动",
   "ev.sub":"2026 年秋冬学期",
@@ -1594,7 +1627,7 @@ function renderTimeline(){
     const now = new Date().toISOString().slice(0,10); let marked=false;
     // Nur kommende Termine; vergangene stehen automatisch im Rückblick (renderArchive)
     const items = (window.APMC_UPCOMING||[]).filter(e=>e.date>=now).sort((a,b)=>a.date<b.date?-1:1);
-    if(!items.length){ el.innerHTML = `<p class="muted center">${t('evp.none')}</p>`; return; }
+    if(!items.length){ el.innerHTML = `<li class="tl__none"><p class="muted">${t('evp.none')}</p>${el.closest('.evjobs')?'<img src="img/events/soc-trip.webp" alt="" loading="lazy" width="1100" height="833">':''}</li>`; return; }
     el.innerHTML = items.map(e=>{
       const past = e.date < now; let cls = past?'past':''; if(!past && !marked){cls+=' next';marked=true}
       const link = e.link || (past?'':L.eventCalendar);
@@ -1609,6 +1642,24 @@ function renderTimeline(){
         <h3>${e.title[lang]||e.title.en}</h3><p>${(e.text&&(e.text[lang]||e.text.en))||''}</p>${action}</div></li>`;
     }).join('');
   });
+}
+
+/* Startseite: kleine Job-Wall-Karte neben den Events. Zeigt automatisch die Stellen, deren Frist
+   als Nächstes endet, danach laufende; je Unternehmen eine, gleiche Ausblendregeln wie auf der Job Wall. */
+function renderJobTeaser(){
+  const el = $('[data-jobteaser]'); if(!el) return;
+  const L = v => v==null ? '' : (typeof v==='string' ? v : (v[lang]||v.en||''));
+  const today = new Date().toISOString().slice(0,10), orgs = new Set();
+  const stale = d => !d || (new Date(today) - new Date(d))/864e5 > 21;
+  const J = (window.APMC_JOBS||[]).filter(j=> j.deadline ? j.deadline>=today : !stale(j.checked))
+    .sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'))
+    .filter(j=>!orgs.has(j.org) && orgs.add(j.org)).slice(0,4);
+  el.closest('.evjobs').classList.toggle('evjobs--solo', !J.length);
+  el.innerHTML = J.map(j=>{
+    const note = L(j.deadlineNote).split(/[;；]/)[0];
+    const until = j.deadline ? `${t('jw.until')} ${fmtDate(j.deadline)}` : (note.length<=12 ? note : '');
+    return `<li><a href="${u('jobs.html')}"><b>${j.org}</b><small>${until}</small><span>${lang==='zh'&&j.role_zh?j.role_zh:j.role}</span></a></li>`;
+  }).join('');
 }
 
 /* Einblicke: vergangene Events nach Format statt nach Zeit, mit Fotos und Beispielen.
@@ -1819,7 +1870,7 @@ function setLang(l){
   $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label', t(e.dataset.i18nAria)));
   $$('[data-i18n-title]').forEach(e=>e.setAttribute('title', t(e.dataset.i18nTitle)));
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  renderTimeline(); renderPast(); renderArchive(); renderExtras(); calSubscribe(); progress(); applyMeta(); localizeLinks(); foldLong();
+  renderTimeline(); renderJobTeaser(); renderPast(); renderArchive(); renderExtras(); calSubscribe(); progress(); applyMeta(); localizeLinks(); foldLong();
   try{localStorage.setItem('apmc-lang',lang)}catch(e){}
 }
 

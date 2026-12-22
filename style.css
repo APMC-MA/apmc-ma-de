@@ -1401,3 +1401,62 @@ h3{font-size:1.16rem;font-weight:600;letter-spacing:-.01em}
   #jobs .job{display:flex;flex-direction:column}
   #jobs .job__foot{margin-top:auto;padding-top:22px}
 }
+
+
+/* =====================================================================
+   Beratungs-Elemente (22.12.2026): Aufbau und Farben der Seite bleiben, dazu kommen
+   blaue Verlaufsflächen, hellblaue Akzente und versetzte Fotokacheln.
+   ===================================================================== */
+:root{--mid:#2b62a8;--mid-d:#123a6d;--light:#8fb8e8;--grad:linear-gradient(165deg,var(--mid-d) 0%,var(--mid) 100%)}
+
+/* Kennzahlen: blaue Fläche, Linie oben statt links, erste Linie hellblau */
+.block + .stats-band--blue{background:radial-gradient(circle at 90% 0%,var(--mid),var(--mid-d) 55%,var(--navy) 105%);padding:clamp(56px,6.5vw,88px) 0}
+.stats-band--blue .stats--4{gap:32px}
+.stats-band--blue .stats--4 > div{border-left:0;border-top:4px solid #fff;padding:20px 0 0}
+.stats-band--blue .stats--4 > div:first-child{border-top-color:var(--light)}
+.stats-band--blue .stats b{color:#fff;font-weight:300}
+.stats-band--blue .stats span{color:#dce9f8}
+
+/* Events und Job Wall nebeneinander */
+.evjobs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.evjobs--solo{grid-template-columns:minmax(0,1fr)}.evjobs--solo .jteaser{display:none}
+/* Ohne kommende Termine: Hinweis und Clubfoto statt leerer Zeitleiste */
+.tl:has(> .tl__none){padding-left:0;margin-top:20px}.tl:has(> .tl__none)::before,.tl:has(> .tl__none)::after,.tl li.tl__none::before{display:none}
+.tl li.tl__none{display:block;padding:0}
+.evjobs:has(.tl__none){align-items:stretch}
+.evjobs:has(.tl__none) .evjobs__main,.evjobs .tl:has(> .tl__none),.evjobs .tl__none{display:flex;flex-direction:column}
+.evjobs .tl:has(> .tl__none),.evjobs .tl li.tl__none{flex:1}.evjobs .tl li.tl__none{display:flex}
+.tl__none img{flex:1 1 220px;min-height:220px;height:0;width:100%;object-fit:cover;object-position:50% 40%;border-radius:var(--r-md);margin-top:22px}
+.jteaser{background:var(--grad);color:#fff;border-radius:var(--r-md)}
+.jteaser__head{padding:32px 32px 24px}
+.jteaser__k,.ptile__k{font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.jteaser__k{color:#cfe1f6}
+.jteaser h2{color:#fff;font-weight:300;font-size:clamp(1.6rem,2.3vw,2.05rem);line-height:1.2;margin:8px 0 0}
+.jteaser ul{list-style:none}
+.jteaser li a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:14px 32px;border-top:1px solid rgba(255,255,255,.22);line-height:1.4;transition:background .2s}
+.jteaser li a:hover{background:rgba(255,255,255,.1)}
+.jteaser li b{font-weight:600}.jteaser li small{font-size:.86rem;color:#dce9f8;white-space:nowrap}
+.jteaser li span{grid-column:1/-1;font-size:.9rem;color:#dce9f8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jteaser__foot{padding:24px 32px 32px;border-top:1px solid rgba(255,255,255,.22)}
+.jteaser a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+/* Versetzte Fotokacheln */
+.ptiles{padding:0 0 calc(var(--s-section) * .8)}
+.ptiles__in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ptile{position:relative;overflow:hidden;height:350px;display:flex;align-items:flex-end;color:#fff;border-radius:var(--r-md);background:var(--navy)}
+.ptile:nth-child(even){margin-top:48px}
+.ptile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ptile--1 img{object-position:92% 50%}.ptile--3 img{object-position:80% 50%}
+.ptile:hover img{transform:scale(1.04)}
+.ptile::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,42,82,0) 25%,rgba(11,31,61,.95) 85%)}
+.ptile__t{position:relative;z-index:1;padding:20px;line-height:1.35}
+.ptile__k{display:block;color:#cfe1f6}
+.ptile__t b{display:block;font-weight:600;font-size:1.1rem;margin-top:4px}
+.ptile:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* Partner-Kasten und dunkle Boxen im selben Blau */
+.pcta,.box.box--navy{background:var(--grad)}
+
+@media(max-width:900px){.evjobs{grid-template-columns:minmax(0,1fr)}.ptiles__in{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ptile{height:270px}.ptile:nth-child(even){margin-top:28px;margin-bottom:-28px}.ptiles{padding-bottom:calc(var(--s-section) * .6 + 28px)}}
+@media(max-width:520px){.jteaser__head,.jteaser li a,.jteaser__foot{padding-left:22px;padding-right:22px}.ptile{height:240px}.ptile__t{padding:14px}.ptile__t b{font-size:1rem}.ptile__k{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.ptile img{transition:none}}
