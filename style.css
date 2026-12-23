@@ -847,7 +847,7 @@ html[lang^="zh"] h1,html[lang^="zh"] h2{letter-spacing:0}
 .tsub{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
 .tsub li{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--sky-l);color:var(--brand);border-radius:999px;padding:3px 10px;font-weight:600}
 
-/* China-Tour-Box auf der Startseite */
+/* Hinweis-Box auf der Startseite */
 .ctf{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
 .ctf>div{flex:1 1 420px}
 .ctf p:last-child{margin-bottom:0}
@@ -1226,7 +1226,7 @@ h3{letter-spacing:-.015em}
 @media(max-width:860px){.arch__grid,.arch__social{grid-template-columns:1fr}.arch__body{padding:22px 20px 24px}.arch__list li{grid-template-columns:80px 1fr;gap:12px}.arch__mosaic figure{min-height:0;aspect-ratio:16/10}}
 
 
-/* Globus: Hinweis auf die geplante China Journey */
+/* Globus: Hinweis-Kapsel */
 .gcj{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;will-change:transform;-webkit-tap-highlight-color:transparent}
 .gcj i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#ffd28a;box-shadow:0 0 12px 3px rgba(255,190,110,.55)}
 .gcj i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,214,150,.9);animation:gpulse 2.2s cubic-bezier(.2,.6,.3,1) infinite}
@@ -1460,3 +1460,102 @@ h3{font-size:1.16rem;font-weight:600;letter-spacing:-.01em}
 @media(max-width:900px){.evjobs{grid-template-columns:minmax(0,1fr)}.ptiles__in{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ptile{height:270px}.ptile:nth-child(even){margin-top:28px;margin-bottom:-28px}.ptiles{padding-bottom:calc(var(--s-section) * .6 + 28px)}}
 @media(max-width:520px){.jteaser__head,.jteaser li a,.jteaser__foot{padding-left:22px;padding-right:22px}.ptile{height:240px}.ptile__t{padding:14px}.ptile__t b{font-size:1rem}.ptile__k{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.ptile img{transition:none}}
+
+/* Programm ohne feste Termine: geplante Vorhaben als Karten */
+.tl li.tl__plan,.evjobs .tl li.tl__plan{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+.plan{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s}
+.plan:hover{border-color:#b9c3d0}
+.tl__plan .plan img{width:100%;height:100%;min-height:200px;flex:none;margin:0;border-radius:0;object-fit:cover;object-position:50% 50%}
+.plan__t{display:grid;gap:8px;align-content:center;padding:22px 24px;text-align:left}
+.plan__t small{font-size:.8rem;color:var(--mute)}
+.plan__t b{font-size:1.25rem;font-weight:600;color:var(--navy);line-height:1.25}
+.plan__t span{color:var(--mute);font-size:.96rem;line-height:1.5}
+.plan__t em{font-style:normal;font-weight:600;color:var(--navy);font-size:.95rem}
+@media(max-width:600px){.plan{grid-template-columns:minmax(0,1fr)}.tl__plan .plan img{height:170px;min-height:0}}
+
+/* ===== Handy im Hochformat (Überarbeitung 23.12.2026) ===== */
+.mtoggle{display:none}
+@media(max-width:600px){
+  /* Seitenkopf: Grafik zurücknehmen, damit der Text ruhig steht */
+  .phero .phero__fx{opacity:.26}
+  .hero .kicker{letter-spacing:.08em}
+
+  /* Lesbare Mindestgröße */
+  .eyebrow,.ptile__k,.arch__ex,.tag,.jf dt,.tsub li,.stack__card figcaption,.tslide__duo span,.org__label,.org__num,.org__card li,.org__subs span,.tmeta h4,.brand span{font-size:.75rem!important}
+  .eyebrow,.arch__ex,.jf dt,.tmeta h4,.org__label{letter-spacing:.08em!important}
+  .tag{letter-spacing:.04em}
+
+  /* Überschriften, Linien und Knöpfe einheitlich links */
+  .narrow.center,h2.center,.center .eyebrow{text-align:left}
+  .center .rv .eyebrow::after,.center .eyebrow.rv::after{margin-left:0;margin-right:0}
+  .block > .wrap > .eyebrow:first-child::after{display:none}
+  .hero__cta.center-cta{justify-content:flex-start}
+  .org__lead + p.center{text-align:left;margin-top:20px}
+  .org__lead{margin-top:24px}
+
+  /* Aufklappen */
+  .mtoggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:16px;padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--navy);font:600 .95rem var(--head);text-align:left;cursor:pointer}
+  .mtoggle::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px 12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+  .mopen > .mtoggle::after{transform:rotate(225deg);margin-bottom:-4px}
+  .tslide__txt:not(.mopen) > .tmeta{display:none}
+  .tslide__txt > .tmeta{border-top:0;margin-top:0;padding-top:18px}
+  .tslides{gap:56px}
+
+  /* Job Wall: Start und Frist sofort, der Rest auf Wunsch */
+  #jobs .job{padding:20px 18px}
+  #jobs .job__facts{grid-template-columns:1fr 1fr;gap:14px 18px}
+  #jobs .job__facts .jf:nth-child(n+3){grid-column:1/-1}
+  #jobs .job:not(.mopen) .jf:nth-child(n+3),#jobs .job:not(.mopen) .jab{display:none}
+  #jobs .job__why{margin-bottom:14px}
+  #jobs .job__foot{margin-top:0;padding-top:16px;gap:10px}
+  #jobs .job__foot .btn{width:100%;text-align:center;justify-content:center}
+
+  /* Events: Logos neben, nicht über dem Text */
+  .arch__list li{grid-template-columns:78px minmax(0,1fr);gap:16px}
+  .arch__logo img{max-width:78px;max-height:24px}
+
+  /* Team-Übersicht: Vorstand zweispaltig statt vier enger Spalten */
+  .org__board{border-radius:var(--r-md);box-shadow:none;padding:18px 16px}
+  .narrow + .org{margin-top:22px}
+
+  /* Kalender-Menü bleibt im Bild, Menüknopf groß genug für den Daumen */
+  .tl-head{display:block}.tl-head .calsub{display:inline-block;margin-top:12px}
+  .calsub__menu{left:0;right:auto;max-width:calc(100vw - 56px)}
+  .burger::before{content:"";position:absolute;inset:-4px}
+  .org__faces{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:12px}
+  .org__faces li{width:auto;flex-direction:row;align-items:center;gap:10px;text-align:left}
+  .org__faces img{width:44px;height:44px;flex:none}
+  .org__faces span{font-size:.75rem;min-width:0;hyphens:auto}
+
+  /* Personen: kleines Foto links, Text daneben */
+  .board.board--adv .person{grid-template-columns:76px minmax(0,1fr);gap:16px;justify-items:start;text-align:left;padding:20px 18px}
+  .board.board--adv .person img,.board.board--adv .person .ini{width:76px;height:76px}
+  .board.board--adv .person h3{font-size:1.12rem}
+  .ctperson{padding:22px 20px;gap:20px}
+  .ctperson--sm{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px;align-items:start}
+  .ctperson--sm img{max-width:84px}
+  .ctperson--sm h3{font-size:1.15rem}
+  .ctperson--sm .ctperson__txt > p:not(.ctperson__role){margin-bottom:4px}
+  .ctperson--sm .btn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-size:.92rem;word-break:normal;overflow-wrap:anywhere}
+
+  /* Gleiche Ecken wie auf dem Rest der Seite */
+  .faq details,.formats a.fmt{border-radius:var(--r-md)}
+  .faq details{padding:0 18px}
+  .formats a.fmt{padding:18px}
+  .formats{gap:12px}
+
+  /* Doppelblock „Für Studierende / Für Unternehmen“ ohne Einrückung */
+  .block--sky > .two > .box:not(.box--navy){padding:0}
+  .block--sky > .two{gap:44px}
+
+  /* Fußzeile kompakt: Seiten und Kontakt nebeneinander */
+  .foot{padding-top:44px}
+  .foot__grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px 20px}
+  .foot__grid > div:first-child{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+  .foot__grid > div:first-child p{margin:0}
+  .foot__badge{width:52px;height:52px;flex:none}
+  .foot__grid > div:last-child{grid-column:1/-1}
+  .foot__grid > div:nth-child(2) a{display:inline-block;padding:5px 0}
+  .foot .soc{width:44px;height:44px;flex-basis:44px}
+  .foot__legal a{padding:8px 0}
+}

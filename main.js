@@ -71,7 +71,7 @@ en: {
   "co.addr":"Address",
   "co.addr.p":"Asia-Pacific Management Club e.V.<br>c/o Isabel Hänig<br>Parkring 37, 68159 Mannheim",
   "co.p.role":"Head of Partner Relations",
-  "co.p.p2":"Keynotes, workshops, sponsoring, recruiting or our China Journey: Colin is your first point of contact for companies and partners.",
+  "co.p.p2":"Keynotes, workshops, sponsoring or recruiting: Colin is your first point of contact for companies and partners.",
   "co.more":"Other enquiries",
   "co.b.t":"Our board",
   "co.b.r1":"Chair",
@@ -89,6 +89,8 @@ en: {
   "adv.p":"Our Advisory Board brings together former board members and honorary members. They advise the current board, pass on their experience and help the club develop for the long term.",
   "co.follow":"Follow us",
   "more.t":"Read more",
+  "jb.details":"All details",
+  "tm.show":"Your tasks and what you gain",
   "less.t":"Show less",
   "ft.email":"E-mail",
   "ft.imprint":"Imprint",
@@ -135,7 +137,7 @@ en: {
   "im.4.t":"Kick-offs, socials and cooking nights",
   "ev.eyebrow":"Programme",
   "ev.title":"Upcoming events",
-  "ev.sub":"Autumn/winter semester 2026",
+  "ev.sub":"Spring semester 2027",
   "ev.all":"All events →",
   "ev.social":"Social",
   "ev.pro":"Professional",
@@ -201,7 +203,7 @@ en: {
   "show.soc.trip":"Day trip",
   "show.soc.xmas":"Christmas market",
   "evp.up":"Programme",
-  "evp.none":"New events are announced soon. Follow us on Instagram and LinkedIn.",
+  "evp.none":"More dates follow soon. Follow us on Instagram and LinkedIn.",
   "pro.title":"Professional Events",
   "pro.lead":"Keynotes, workshops, CV clinics and office visits with companies that work between Europe and Asia-Pacific.",
   "pro.past":"Past professional events",
@@ -355,9 +357,7 @@ en: {
   "pf.direct.btn":"Send an e-mail",
   "pf.direct.contact":"Contact persons",
   "pf.dl":"Materials",
-  "pf.one":"China Journey one-pager (PDF)",
   "pf.deck":"Club presentation (PDF)",
-  "pf.cj":"China Journey deck (PDF)",
   "pf.company":"Company or organisation",
   "pf.name":"Your name",
   "pf.email":"Your e-mail",
@@ -405,6 +405,7 @@ en: {
   "cf.title":"APMC Conference",
   "cf.lead":"Our largest event of the year: a conference on the Asia-Pacific with keynotes, workshops and a closing Q&A, organised by students.",
   "cf.cta1":"Stay updated",
+  "cf.more":"More about the conference →",
   "cf.cta2":"Sponsor or speak",
   "cf.what":"What to expect",
   "cf.w1.t":"Keynotes",
@@ -466,39 +467,6 @@ en: {
   "tm.5.do":"<li>Research companies and speakers with an Asia-Pacific focus</li><li>Write outreach e-mails and hold first calls</li><li>Plan keynotes, workshops and office visits</li><li>International: build partnerships with organisations in Asia</li>",
   "tm.5.learn":"<li>Professional communication with companies</li><li>Project management from first contact to event</li><li>A network in business you keep beyond your studies</li>",
   "tm.5.tags":"<li>Companies</li><li>Keynotes</li><li>Office visits</li>",
-  "nav.china":"China Tour",
-  "ct.eyebrow":"Our focus · in planning",
-  "ct.title":"APMC China Tour",
-  "ct.lead":"We travel to China together: visiting companies and their offices, experiencing the culture first-hand and finding out what it is like to work in China as a German or European.",
-  "ct.cta1":"Stay informed",
-  "ct.cta2":"Host our group",
-  "ct.what":"What the tour is about",
-  "ct.w1.t":"Company and office visits",
-  "ct.w1.p":"We visit several companies in China, look behind the scenes of their offices and talk with their teams about business in and with China.",
-  "ct.w2.t":"Cultural exchange",
-  "ct.w2.p":"We meet people and students on site, explore the cities and experience Chinese culture beyond the textbook.",
-  "ct.w3.t":"Working in China",
-  "ct.w3.p":"Germans and Europeans working in China share what everyday work there looks like, what is different and how they got there.",
-  "ct.facts":"Key facts",
-  "ct.f.when":"When",
-  "ct.f.when.v":"Dates to be announced",
-  "ct.f.where":"Where",
-  "ct.f.where.v":"China – cities and companies to be announced",
-  "ct.f.who":"Who",
-  "ct.f.who.v":"APMC members",
-  "ct.f.org":"Organised by",
-  "ct.f.org.v":"Relations team, International sub-team",
-  "ct.why.t":"Why China",
-  "ct.why.p":"China was again Germany's largest trading partner in 2025 (Destatis). Many of our members want to understand the country beyond the headlines, and many companies in Mannheim and Frankfurt work closely with China. The tour turns that interest into first-hand experience.",
-  "ct.team":"Want to help organise it? Join Relations International →",
-  "ct.co.t":"For companies in China",
-  "ct.co.p":"Would you like to welcome a group of motivated business students from the University of Mannheim at your office? A short company presentation, a tour of the office and an exchange with your team are all it takes. We agree the details with you individually.",
-  "ct.co.cta":"Get in touch",
-  "ct.home.eyebrow":"In focus",
-  "ct.home.p":"Our China Tour takes members to companies and their offices in China – with cultural exchange and first-hand insights into working there as a German or European.",
-  "ct.home.cta":"Discover the China Tour",
-  "meta.china-tour.t":"APMC China Tour | Company Visits and Cultural Exchange in China",
-  "meta.china-tour.d":"The APMC China Tour: visits to companies and their offices in China, cultural exchange and insights into working in China as a German or European. Organised by students of the University of Mannheim."
 },
 de: {
   "hs.3.p":"Fast jedes Semester nach Heidelberg, dazu Weinwanderungen, Schwetzingen, der Luisenpark und der Mannheimer Weihnachtsmarkt.",
@@ -569,7 +537,7 @@ de: {
   "co.addr":"Adresse",
   "co.addr.p":"Asia-Pacific Management Club e.V.<br>c/o Isabel Hänig<br>Parkring 37, 68159 Mannheim",
   "co.p.role":"Head of Partner Relations",
-  "co.p.p2":"Keynotes, Workshops, Sponsoring, Recruiting oder unsere China Journey: Colin ist Ihr erster Ansprechpartner für Unternehmen und Partner.",
+  "co.p.p2":"Keynotes, Workshops, Sponsoring oder Recruiting: Colin ist Ihr erster Ansprechpartner für Unternehmen und Partner.",
   "co.more":"Weitere Anliegen",
   "co.b.t":"Unser Vorstand",
   "co.b.r1":"Vorsitzende",
@@ -587,6 +555,8 @@ de: {
   "adv.p":"In unserem Advisory Board sitzen ehemalige Vorstände und Ehrenmitglieder. Sie beraten den aktuellen Vorstand, geben ihre Erfahrung weiter und begleiten die Entwicklung des Clubs.",
   "co.follow":"Folgt uns",
   "more.t":"Mehr erfahren",
+  "jb.details":"Alle Details",
+  "tm.show":"Deine Aufgaben und was du mitnimmst",
   "less.t":"Weniger anzeigen",
   "ft.email":"E-Mail",
   "ft.imprint":"Impressum",
@@ -633,7 +603,7 @@ de: {
   "im.4.t":"Kick-offs, Socials und Kochabende",
   "ev.eyebrow":"Programm",
   "ev.title":"Kommende Events",
-  "ev.sub":"Herbst-/Wintersemester 2026",
+  "ev.sub":"Frühjahrssemester 2027",
   "ev.all":"Alle Events →",
   "ev.social":"Social",
   "ev.pro":"Professional",
@@ -699,7 +669,7 @@ de: {
   "show.soc.trip":"Ausflug",
   "show.soc.xmas":"Weihnachtsmarkt",
   "evp.up":"Programm",
-  "evp.none":"Neue Events werden bald angekündigt. Folge uns auf Instagram und LinkedIn.",
+  "evp.none":"Weitere Termine folgen bald. Folge uns auf Instagram und LinkedIn.",
   "pro.title":"Professional Events",
   "pro.lead":"Keynotes, Workshops, CV-Checks und Bürobesuche bei Unternehmen, die zwischen Europa und dem Asien-Pazifik-Raum arbeiten.",
   "pro.past":"Bisherige Professional Events",
@@ -853,9 +823,7 @@ de: {
   "pf.direct.btn":"E-Mail schreiben",
   "pf.direct.contact":"Ansprechpersonen",
   "pf.dl":"Unterlagen",
-  "pf.one":"China-Journey-One-Pager (PDF)",
   "pf.deck":"Club-Präsentation (PDF)",
-  "pf.cj":"China-Journey-Deck (PDF)",
   "pf.company":"Unternehmen oder Organisation",
   "pf.name":"Ihr Name",
   "pf.email":"Ihre E-Mail",
@@ -903,6 +871,7 @@ de: {
   "cf.title":"APMC Conference",
   "cf.lead":"Unser größtes Event des Jahres: eine Konferenz zum Asien-Pazifik-Raum mit Keynotes, Workshops und einer abschließenden Q&A, organisiert von Studierenden.",
   "cf.cta1":"Auf dem Laufenden bleiben",
+  "cf.more":"Mehr zur Konferenz →",
   "cf.cta2":"Sponsor oder Speaker werden",
   "cf.what":"Was dich erwartet",
   "cf.w1.t":"Keynotes",
@@ -964,39 +933,6 @@ de: {
   "tm.5.do":"<li>Unternehmen und Speaker mit Asien-Pazifik-Bezug recherchieren</li><li>Anfragen schreiben und erste Gespräche führen</li><li>Keynotes, Workshops und Bürobesuche planen</li><li>International: Partnerschaften mit Organisationen in Asien aufbauen</li>",
   "tm.5.learn":"<li>Professionelle Kommunikation mit Unternehmen</li><li>Projektmanagement vom Erstkontakt bis zum Event</li><li>Ein Netzwerk in die Wirtschaft, das über das Studium hinaus bleibt</li>",
   "tm.5.tags":"<li>Unternehmen</li><li>Keynotes</li><li>Bürobesuche</li>",
-  "nav.china":"China-Tour",
-  "ct.eyebrow":"Unser Fokus · in Planung",
-  "ct.title":"APMC China-Tour",
-  "ct.lead":"Wir reisen gemeinsam nach China: Wir besuchen Unternehmen und ihre Büros, erleben die Kultur aus erster Hand und erfahren, wie es ist, als Deutsche*r oder Europäer*in in China zu arbeiten.",
-  "ct.cta1":"Auf dem Laufenden bleiben",
-  "ct.cta2":"Unsere Gruppe empfangen",
-  "ct.what":"Darum geht es",
-  "ct.w1.t":"Unternehmens- und Bürobesuche",
-  "ct.w1.p":"Wir besuchen mehrere Unternehmen in China, werfen einen Blick hinter die Kulissen ihrer Büros und sprechen mit ihren Teams über Geschäfte in und mit China.",
-  "ct.w2.t":"Kultureller Austausch",
-  "ct.w2.p":"Wir treffen Menschen und Studierende vor Ort, erkunden die Städte und erleben chinesische Kultur jenseits des Lehrbuchs.",
-  "ct.w3.t":"Arbeiten in China",
-  "ct.w3.p":"Deutsche und Europäer*innen, die in China arbeiten, erzählen, wie der Arbeitsalltag dort aussieht, was anders ist und wie sie dorthin gekommen sind.",
-  "ct.facts":"Die Eckdaten",
-  "ct.f.when":"Wann",
-  "ct.f.when.v":"Termin folgt",
-  "ct.f.where":"Wohin",
-  "ct.f.where.v":"China – Städte und Unternehmen folgen",
-  "ct.f.who":"Wer",
-  "ct.f.who.v":"APMC-Mitglieder",
-  "ct.f.org":"Organisation",
-  "ct.f.org.v":"Team Relations, Unterteam International",
-  "ct.why.t":"Warum China",
-  "ct.why.p":"China war 2025 wieder Deutschlands wichtigster Handelspartner (Destatis). Viele unserer Mitglieder wollen das Land jenseits der Schlagzeilen verstehen, und viele Unternehmen in Mannheim und Frankfurt arbeiten eng mit China zusammen. Die Tour macht aus diesem Interesse eigene Erfahrung.",
-  "ct.team":"Lust, sie mitzuorganisieren? Zu Relations International →",
-  "ct.co.t":"Für Unternehmen in China",
-  "ct.co.p":"Möchten Sie eine Gruppe motivierter BWL-Studierender der Universität Mannheim in Ihrem Büro empfangen? Eine kurze Unternehmensvorstellung, ein Rundgang und ein Austausch mit Ihrem Team genügen. Die Details stimmen wir individuell mit Ihnen ab.",
-  "ct.co.cta":"Kontakt aufnehmen",
-  "ct.home.eyebrow":"Im Fokus",
-  "ct.home.p":"Mit unserer China-Tour besuchen Mitglieder Unternehmen und ihre Büros in China – mit kulturellem Austausch und Einblicken, wie es ist, dort als Deutsche*r oder Europäer*in zu arbeiten.",
-  "ct.home.cta":"China-Tour entdecken",
-  "meta.china-tour.t":"APMC China-Tour | Unternehmensbesuche und Kulturaustausch in China",
-  "meta.china-tour.d":"Die APMC China-Tour: Besuche bei Unternehmen und ihren Büros in China, kultureller Austausch und Einblicke, wie es ist, als Deutsche*r in China zu arbeiten. Organisiert von Studierenden der Universität Mannheim."
 },
 zh: {
   "hs.3.p":"几乎每个学期都去海德堡，此外还有葡萄酒徒步、施韦青根、路易森公园和曼海姆圣诞市场。",
@@ -1067,7 +1003,7 @@ zh: {
   "co.addr":"地址",
   "co.addr.p":"Asia-Pacific Management Club e.V.<br>c/o Isabel Hänig<br>Parkring 37, 68159 Mannheim",
   "co.p.role":"合作关系负责人",
-  "co.p.p2":"主题演讲、工作坊、赞助、招聘或我们的中国之旅：Colin 是企业和合作伙伴的首要联系人。",
+  "co.p.p2":"主题演讲、工作坊、赞助或招聘：Colin 是企业和合作伙伴的首要联系人。",
   "co.more":"其他咨询",
   "co.b.t":"理事会",
   "co.b.r1":"主席",
@@ -1085,6 +1021,8 @@ zh: {
   "adv.p":"我们的顾问委员会由前任理事会成员和荣誉会员组成。他们为现任理事会提供建议，传承经验，并支持俱乐部的长期发展。",
   "co.follow":"关注我们",
   "more.t":"了解更多",
+  "jb.details":"查看详情",
+  "tm.show":"你的任务与收获",
   "less.t":"收起",
   "ft.email":"电子邮件",
   "ft.imprint":"法律声明",
@@ -1131,7 +1069,7 @@ zh: {
   "im.4.t":"迎新、社交与烹饪之夜",
   "ev.eyebrow":"活动安排",
   "ev.title":"近期活动",
-  "ev.sub":"2026 年秋冬学期",
+  "ev.sub":"2027 年春季学期",
   "ev.all":"全部活动 →",
   "ev.social":"社交",
   "ev.pro":"职业",
@@ -1197,7 +1135,7 @@ zh: {
   "show.soc.trip":"一日游",
   "show.soc.xmas":"圣诞市场",
   "evp.up":"活动安排",
-  "evp.none":"新活动即将公布。欢迎关注我们的 Instagram 和 LinkedIn。",
+  "evp.none":"更多活动日期即将公布。欢迎关注我们的 Instagram 和 LinkedIn。",
   "pro.title":"职业活动",
   "pro.lead":"与连接欧洲和亚太的企业合作举办主题演讲、工作坊、简历辅导和企业参访。",
   "pro.past":"往期职业活动",
@@ -1351,9 +1289,7 @@ zh: {
   "pf.direct.btn":"发送邮件",
   "pf.direct.contact":"联系人",
   "pf.dl":"资料下载",
-  "pf.one":"中国之旅简介（PDF）",
   "pf.deck":"俱乐部介绍（PDF）",
-  "pf.cj":"中国之旅合作方案（PDF）",
   "pf.company":"公司或机构",
   "pf.name":"您的姓名",
   "pf.email":"您的电子邮件",
@@ -1401,6 +1337,7 @@ zh: {
   "cf.title":"APMC 大会",
   "cf.lead":"我们一年中规模最大的活动：一场关于亚太地区的大会，包括主题演讲、工作坊和最后的问答环节，由学生组织。",
   "cf.cta1":"获取最新消息",
+  "cf.more":"了解大会 →",
   "cf.cta2":"赞助或演讲",
   "cf.what":"大会内容",
   "cf.w1.t":"主题演讲",
@@ -1462,39 +1399,6 @@ zh: {
   "tm.5.do":"<li>调研与亚太相关的企业和演讲嘉宾</li><li>撰写邀请邮件并进行初步沟通</li><li>策划主题演讲、工作坊和企业参访</li><li>国际：与亚洲的机构建立合作关系</li>",
   "tm.5.learn":"<li>与企业进行专业沟通</li><li>从首次联系到活动落地的项目管理</li><li>在学业之外长期保持的企业人脉</li>",
   "tm.5.tags":"<li>企业</li><li>主题演讲</li><li>企业参访</li>",
-  "nav.china":"中国之旅",
-  "ct.eyebrow":"我们的重点项目 · 筹备中",
-  "ct.title":"APMC 中国之旅",
-  "ct.lead":"我们将一起前往中国：参访企业及其办公室，亲身体验中国文化，并了解作为德国人或欧洲人在中国工作是怎样的体验。",
-  "ct.cta1":"获取最新消息",
-  "ct.cta2":"接待我们的团队",
-  "ct.what":"中国之旅的内容",
-  "ct.w1.t":"企业与办公室参访",
-  "ct.w1.p":"我们将参访中国的多家企业，走进他们的办公室，与团队交流在中国以及与中国开展业务的经验。",
-  "ct.w2.t":"文化交流",
-  "ct.w2.p":"我们将与当地的人们和学生见面，探索城市，体验课本之外的中国文化。",
-  "ct.w3.t":"在中国工作",
-  "ct.w3.p":"在中国工作的德国人和欧洲人将分享他们的日常工作是什么样子、有哪些不同，以及他们是如何来到中国的。",
-  "ct.facts":"基本信息",
-  "ct.f.when":"时间",
-  "ct.f.when.v":"日期待定",
-  "ct.f.where":"地点",
-  "ct.f.where.v":"中国——城市和企业待定",
-  "ct.f.who":"参与者",
-  "ct.f.who.v":"APMC 会员",
-  "ct.f.org":"主办方",
-  "ct.f.org.v":"对外关系团队国际小组",
-  "ct.why.t":"为什么是中国",
-  "ct.why.p":"2025 年，中国再次成为德国最重要的贸易伙伴（德国联邦统计局）。我们的许多会员希望了解新闻标题之外的中国，曼海姆和法兰克福的许多企业也与中国密切合作。中国之旅把这份兴趣变成亲身经历。",
-  "ct.team":"想参与组织？加入对外关系团队国际小组 →",
-  "ct.co.t":"面向在华企业",
-  "ct.co.p":"您是否愿意在办公室接待一批来自曼海姆大学、积极上进的商科学生？一段简短的公司介绍、一次办公室参观以及与团队的交流即可。具体细节将与您单独商定。",
-  "ct.co.cta":"联系我们",
-  "ct.home.eyebrow":"重点项目",
-  "ct.home.p":"通过中国之旅，会员们将参访中国的企业及其办公室——同时开展文化交流，并了解作为德国人或欧洲人在中国工作的真实体验。",
-  "ct.home.cta":"了解中国之旅",
-  "meta.china-tour.t":"APMC 中国之旅 | 在华企业参访与文化交流",
-  "meta.china-tour.d":"APMC 中国之旅：参访在华企业及其办公室，开展文化交流，了解作为德国人在中国工作的体验。由曼海姆大学学生组织。"
 }
 };
 
@@ -1627,7 +1531,13 @@ function renderTimeline(){
     const now = new Date().toISOString().slice(0,10); let marked=false;
     // Nur kommende Termine; vergangene stehen automatisch im Rückblick (renderArchive)
     const items = (window.APMC_UPCOMING||[]).filter(e=>e.date>=now).sort((a,b)=>a.date<b.date?-1:1);
-    if(!items.length){ el.innerHTML = `<li class="tl__none"><p class="muted">${t('evp.none')}</p>${el.closest('.evjobs')?'<img src="img/events/soc-trip.webp" alt="" loading="lazy" width="1100" height="833">':''}</li>`; return; }
+    if(!items.length){
+      const plan = (window.APMC_PLANNED||[]).filter(p=>p.until>=now);
+      el.innerHTML = plan.length
+        ? `<li class="tl__none tl__plan">${plan.map(p=>`<a class="plan" href="${u(p.page)}"><img src="${p.img}" alt="" loading="lazy"><span class="plan__t"><small>${t(p.when)}</small><b>${t(p.title)}</b><span>${t(p.text)}</span><em>${t(p.more)}</em></span></a>`).join('')}<p class="muted">${t('evp.none')}</p></li>`
+        : `<li class="tl__none"><p class="muted">${t('evp.none')}</p>${el.closest('.evjobs')?'<img src="img/events/soc-trip.webp" alt="" loading="lazy" width="1100" height="833">':''}</li>`;
+      return;
+    }
     el.innerHTML = items.map(e=>{
       const past = e.date < now; let cls = past?'past':''; if(!past && !marked){cls+=' next';marked=true}
       const link = e.link || (past?'':L.eventCalendar);
@@ -1762,6 +1672,7 @@ function renderPast(){
         ${j.why?`<p class="job__why">${L(j.why)}</p>`:''}
         <dl class="job__facts">${row('jb.f.start',L(j.start))}${row('jb.f.deadline',dl)}${row('jb.f.pay',L(j.pay))}${row('jb.f.lang',L(j.lang))}${row('jb.f.req',L(j.req),'wide')}</dl>
         ${ab}
+        <button type="button" class="mtoggle" data-mtoggle aria-expanded="false">${t('jb.details')}</button>
         <div class="job__foot">${j.link?`<a class="btn" href="${j.link}" target="_blank" rel="noopener">${t('jb.apply')}</a>`:''}<span class="job__src">${t(j.src==='partner'?'jb.src.partner':'jb.src.research')}${j.posted?' · '+t('jb.posted')+' '+fmtDate(j.posted):''}</span></div>
       </article>`;
     };
@@ -1804,11 +1715,10 @@ function globePop(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
   document.addEventListener('click',e=>{ if(!pop.hidden && !pop.contains(e.target) && !(e.target.closest && e.target.closest('.gcity,.gcj'))) close(); });
   addEventListener('globe-hub', e=>{
-    const {city,x,y} = e.detail, reg = city==='__cj' ? 'cj' : CITY_REGION[city]; if(!reg) return;
+    const {city,x,y} = e.detail, reg = CITY_REGION[city]; if(!reg) return;
     const R = (window.APMC_REGIONS||{})[reg], name = R ? (R[lang]||R.en) : city;
     let html = `<button class="gpop__x" aria-label="${t('gl.close')}">×</button><p class="eyebrow">${reg==='home'?t('gl.home'):name}</p><h3>${(lang==='zh'&&CITY_ZH[city])||city}</h3>`;
-    if(reg==='cj') html = `<button class="gpop__x" aria-label="${t('gl.close')}">×</button><p class="eyebrow">${t('ct.eyebrow')}</p><h3>China Journey</h3><p>${t('ct.lead')}</p><a class="more" href="partners.html#enquiry">${t('ct.cta2')}</a>`;
-    else if(reg==='home'){ html += `<p>${t('gl.home.p')}</p><a class="more" href="partners.html#partners-logos">${t('gl.all')}</a>`; }
+    if(reg==='home'){ html += `<p>${t('gl.home.p')}</p><a class="more" href="partners.html#partners-logos">${t('gl.all')}</a>`; }
     else {
       const P = (window.APMC_PARTNERS||[]).filter(p=>p.region===reg).map(p=>({n:p.n,logo:p.logo,url:p.url}));
       const S = (window.APMC_SPEAKERS_REGION||[]).filter(p=>p.region===reg && !P.some(q=>q.n===p.n));
@@ -1873,6 +1783,12 @@ function setLang(l){
   renderTimeline(); renderJobTeaser(); renderPast(); renderArchive(); renderExtras(); calSubscribe(); progress(); applyMeta(); localizeLinks(); foldLong();
   try{localStorage.setItem('apmc-lang',lang)}catch(e){}
 }
+
+/* Mobil: Details der Stellen und Team-Aufgaben auf- und zuklappen (Schaltfläche ist nur auf dem Handy sichtbar) */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-mtoggle]'); if(!b) return;
+  const o = b.parentElement.classList.toggle('mopen'); b.setAttribute('aria-expanded', o);
+});
 
 /* Mobil: lange Absätze auf 5 Zeilen kürzen, „Mehr erfahren“ klappt sie auf */
 const MQ_FOLD = matchMedia('(max-width:700px)');

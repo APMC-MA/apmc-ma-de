@@ -205,13 +205,6 @@
     el.addEventListener('click', () => dispatchEvent(new CustomEvent('globe-hub',{detail:{city:k,x:c.x,y:c.y}})));
     ui.appendChild(el); return c;
   });
-  // Hinweis auf die geplante China Journey: kleine Kapsel über Zentralchina, Klick öffnet das Popover in main.js
-  const CJ_TXT = {en:'China Journey · coming soon', de:'China Journey · kommt bald', zh:'中国之旅 · 即将推出'};
-  const CJL = ZHL ? 'zh' : (root.lang||'').startsWith('de') ? 'de' : 'en';
-  const cj = document.createElement('button'); cj.type='button'; cj.className='gcj'; cj.tabIndex=-1;
-  cj.setAttribute('aria-label', CJ_TXT[CJL]); cj.innerHTML='<i></i><span>'+CJ_TXT[CJL]+'</span>'; ui.appendChild(cj);
-  const cjv = vec(48.3, 87.6); let cjX=0, cjY=0, cjOn=null;   // Nordwestspitze Chinas (Altai): Kapsel läuft nach rechts, oberhalb der Städtenamen
-  cj.addEventListener('click', () => dispatchEvent(new CustomEvent('globe-hub',{detail:{city:'__cj',x:cjX,y:cjY}})));
   function measure(){ for(const c of cities) if(c.label) c.w=c.label.offsetWidth; }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
@@ -359,15 +352,8 @@
     place();
   }
 
-  function placeCJ(){
-    const s=view(cjv), x=CX+s[0]*R*Z, y=CY-s[1]*R*Z;
-    let op = clamp((ip-.8)/.2,0,1) * clamp((s[2]-.12)/.18,0,1); if(x<0||y<0||x>W||y>H) op=0;
-    cjX=x; cjY=y; cj.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; cj.style.opacity=op.toFixed(2);
-    const on = op>.5; if(on!==cjOn){ cjOn=on; cj.style.pointerEvents=on?'auto':'none'; cj.tabIndex=on?0:-1; }
-  }
   // city buttons follow the globe; labels never overlap and flip to the left at the edge
   function place(){
-    placeCJ();
     const RZ=R*Z, show=SMALL?LABELS_S:LABELS, boxes=[], fs=Math.max(10, Math.min(13, R/33));
     for(const c of cities){
       const s=view(c.v), x=CX+s[0]*RZ, y=CY-s[1]*RZ;

@@ -9,7 +9,6 @@ window.APMC_LINKS = {
   linkedin: "https://www.linkedin.com/company/asia-pacificmanagementclub/",
 
   // Mitgliedschaft: seit 18.12.2026 das Tally-Formular „Join APMC“ (10 € pro Semester).
-  // Vorher (altes Google-Formular): https://docs.google.com/forms/d/e/1FAIpQLSdVmQ5TeNbJmH0ajrt_PoTNU38P51Hhh5wDEt4l6eVjnDdF3g/viewform
   membershipApply: "https://tally.so/r/WJ99kR",
   bylaws: "https://drive.google.com/file/d/1V53KzcacwyKbP8WWYzgvnxSqylmbBpMl/view?usp=sharing",
   languageBuddy: "https://forms.gle/vqw266mBukmPB6Vi6",
@@ -20,9 +19,9 @@ window.APMC_LINKS = {
   // Event-Anmeldung, z. B. Luma-Kalender (https://lu.ma/...), sobald vorhanden
   eventCalendar: "",
 
-  onePager: {en:"materials/APMC-China-Journey-One-Pager-EN.pdf", de:"materials/APMC-China-Journey-One-Pager-DE.pdf"},   // je Sprache; zh fällt auf en zurück
+  onePager: "",
   presentation: {en:"materials/APMC-Club-Presentation-EN.pdf", de:"materials/APMC-Club-Praesentation-DE.pdf"},   // ohne Preise
-  cjDeck: {en:"materials/APMC-China-Journey-Pitch-Deck-German-Companies-EN.pdf", de:"materials/APMC-China-Journey-Pitch-Deck-Deutsche-Unternehmen-DE.pdf", zh:"materials/APMC-China-Journey-Pitch-Deck-Chinese-Companies-EN.pdf"},
+  cjDeck: "",
   imprint: "/impressum",
   privacy: "/datenschutz"
 };

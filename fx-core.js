@@ -5,6 +5,8 @@
 window.APMC_FX = function(setup){
   const head = document.querySelector('.phero:not(.phero--legal)');
   if(!head) return;
+  // Handy: Logos und Ortsnamen der Kopfgrafik lägen direkt hinter dem Text, deshalb dort weglassen
+  if(innerWidth<=600 && /(partners|jobs)(\.html)?$/.test(location.pathname)) return;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = document.createElement('canvas');
   cv.className = 'phero__map phero__fx'; cv.setAttribute('aria-hidden','true');
