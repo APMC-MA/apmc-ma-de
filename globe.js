@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const hero = cv.closest('.hero') || document.body;
   const slot = document.querySelector('.globe') || cv;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const VER = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
   const showText = () => root.classList.add('intro-text');
   const go = () => root.classList.add('globe-go');
@@ -184,7 +184,7 @@
   let lon0=START.lon, lat0=START.lat, Z=START.z;
   let ip=0, t0=null, endT=null, autoStart=null, last=0, skip=false, born=null;
   let offLon=0, offLat=0, velLon=0, velLat=0, drag=false, lx=0, ly=0, lt=0, idle=0;
-  let run=true, slow=0, heroH=1;
+  let run=true, heroH=1;
   if(RM){ ip=1; go(); showText(); }
 
   let rX=[1,0,0], rY=[0,1,0], rZ=[0,0,1];
@@ -375,12 +375,13 @@
     }
   }
 
-  // keeps the motion fluid on slower machines: if frames take too long, render at a lower resolution
+  // keeps the motion fluid: lower the resolution first, below 24 fps show a still globe (dragging keeps working)
   let prev=0;
+  const pace = window.APMC_PACE(
+    () => { if(q<=.5) return false; q=Math.max(.5,q-.25); size(); return true; },
+    () => { RM=true; if(ip<1){ ip=1; go(); showText(); } velLon=velLat=0; draw(performance.now()); });
   function frame(now){
-    if(!run || lost) return;
-    if(prev){ const ft=now-prev; slow = ft>24 ? slow+1 : Math.max(0,slow-.5);
-      if(slow>45 && q>.5){ q=Math.max(.5,q-.25); slow=0; size(); } }
+    if(!run || lost || RM || !pace(now)) return;
     prev=now; draw(now);
     if(!RM) requestAnimationFrame(frame);
   }
@@ -401,6 +402,6 @@
   cv.addEventListener('webglcontextrestored',()=>{ try{ initGL(); lost=false; if(mask&&R>0) buildTiers(); prev=0; if(RM) draw(performance.now()); else if(run) requestAnimationFrame(frame); }catch(_){ fallback(); } });
 
   // pause while off-screen
-  new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was&&!RM){ prev=0; last=0; requestAnimationFrame(frame); } },{threshold:0}).observe(cv);
+  new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was&&!RM){ prev=0; last=0; pace.reset(); requestAnimationFrame(frame); } },{threshold:0}).observe(cv);
   if(RM) draw(performance.now()); else requestAnimationFrame(frame);
 })();

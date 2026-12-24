@@ -15,11 +15,11 @@ window.APMC_FX = function(setup){
   const api = { head, cv, ctx, RM, W:0, H:0, dpr:1, mx:-1e4, my:-1e4, px:0, py:0, box:null,
     lang: document.documentElement.lang === 'de' ? 'de' : document.documentElement.lang.startsWith('zh') ? 'zh' : 'en' };
   const fx = setup(api);
-  let t0 = null, run = true, tx = 0, ty = 0, ready = false, last = 0;
+  let t0 = null, run = true, tx = 0, ty = 0, ready = false, last = 0, q = 1, frozen = false;
 
   function layout(){
     const r = head.getBoundingClientRect();
-    api.dpr = Math.min(2, devicePixelRatio||1); api.W = r.width; api.H = r.height;
+    api.dpr = Math.min(2, devicePixelRatio||1)*q; api.W = r.width; api.H = r.height;
     cv.width = api.W*api.dpr; cv.height = api.H*api.dpr;
     const afterH = parseFloat(getComputedStyle(head,'::after').height) || 300;
     const dark = Math.max(240, api.H - afterH*.5);
@@ -34,7 +34,7 @@ window.APMC_FX = function(setup){
     api.box = { left, top:12, w, h, cx:left + w/2, cy:12 + h/2, wide, dark, scale: wide ? Math.min(1.1, Math.max(.78, w/680)) : .62 };
     fx.layout && fx.layout(api);
     ready = true;
-    if(RM) draw(performance.now());
+    if(RM || frozen) draw(performance.now());
   }
   function draw(now){
     if(!ready) return;
@@ -42,15 +42,18 @@ window.APMC_FX = function(setup){
     const dt = last ? Math.min(.05,(now-last)/1000) : 0; last = now; const k = 1-Math.exp(-dt*3.6);   // same feel at any frame rate
     api.px += (tx-api.px)*k; api.py += (ty-api.py)*k;
     const c = api.ctx; c.setTransform(api.dpr,0,0,api.dpr,0,0); c.clearRect(0,0,api.W,api.H);
-    fx.draw(api, RM ? 99 : (now - t0)/1000 * .7);   // Corporate-Stil: 30 % langsamer
+    fx.draw(api, RM || frozen ? 99 : (now - t0)/1000 * .7);   // Corporate-Stil: 30 % langsamer
   }
-  function frame(now){ if(!run) return; draw(now); requestAnimationFrame(frame); }
+  const pace = window.APMC_PACE(
+    () => { if(q <= .5) return false; q -= .25; layout(); return true; },
+    () => { frozen = true; api.RM = true; draw(performance.now()); });
+  function frame(now){ if(!run || frozen || !pace(now)) return; draw(now); requestAnimationFrame(frame); }
   const start = () => {
     new ResizeObserver(layout).observe(head); layout();
     if(RM) return;
     head.addEventListener('pointermove', e=>{ const r=head.getBoundingClientRect(); api.mx=e.clientX-r.left; api.my=e.clientY-r.top; tx=(api.mx/r.width-.5)*-6; ty=(api.my/r.height-.5)*-4; });
     head.addEventListener('pointerleave', ()=>{ api.mx=api.my=-1e4; tx=ty=0; });
-    new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was){ last=0; requestAnimationFrame(frame); } }).observe(head);
+    new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was&&!frozen){ last=0; pace.reset(); requestAnimationFrame(frame); } }).observe(head);
     requestAnimationFrame(frame);
   };
   (fx.ready || Promise.resolve()).then(start);

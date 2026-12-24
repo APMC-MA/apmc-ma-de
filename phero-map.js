@@ -4,7 +4,7 @@
   const M = window.APMC_MAP;
   const head = document.querySelector('.phero:not(.phero--legal)');
   if(!M || !head) return;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let RM = matchMedia('(prefers-reduced-motion: reduce)').matches, q = 1;
 
   const cv = document.createElement('canvas');
   cv.className = 'phero__map'; cv.setAttribute('aria-hidden','true');
@@ -25,7 +25,7 @@
 
   function layout(){
     const r = head.getBoundingClientRect();
-    dpr = Math.min(2, devicePixelRatio||1); W = r.width; H = r.height;
+    dpr = Math.min(2, devicePixelRatio||1)*q; W = r.width; H = r.height;
     cv.width = W*dpr; cv.height = H*dpr;
     // Karte füllt die dunkle Fläche oberhalb des Übergangs, rechtsbündig (Asien rechts, Text links)
     const afterH = parseFloat(getComputedStyle(head,'::after').height) || 300;
@@ -101,12 +101,13 @@
     }
   }
 
-  function frame(now){ if(!run) return; draw(now); requestAnimationFrame(frame); }
+  const pace = window.APMC_PACE(() => { if(q <= .5) return false; q -= .25; layout(); return true; }, () => { RM = true; draw(performance.now()); });
+  function frame(now){ if(!run || RM || !pace(now)) return; draw(now); requestAnimationFrame(frame); }
   new ResizeObserver(layout).observe(head); layout();
   if(!RM){
     head.addEventListener('pointermove', e=>{ const r=head.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width-.5)*-14; ty=((e.clientY-r.top)/r.height-.5)*-8; });
     head.addEventListener('pointerleave', ()=>{ tx=0; ty=0; });
-    new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was) requestAnimationFrame(frame); }).observe(head);
+    new IntersectionObserver(([e])=>{ const was=run; run=e.isIntersecting; if(run&&!was&&!RM){ pace.reset(); requestAnimationFrame(frame); } }).observe(head);
     requestAnimationFrame(frame);
   }
 })();

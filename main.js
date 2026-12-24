@@ -297,7 +297,9 @@ en: {
   "jb.t.thesis":"Thesis",
   "jb.t.abroad":"Abroad",
   "jb.partner":"APMC Partner",
-  "jb.soon":"Closing soon",
+  "jb.d0":"Last day to apply",
+  "jb.d1":"Closes tomorrow",
+  "jb.dn":"Closes in {n} days",
   "jb.f.start":"Start",
   "jb.f.deadline":"Apply by",
   "jb.f.pay":"Pay",
@@ -763,7 +765,9 @@ de: {
   "jb.t.thesis":"Abschlussarbeit",
   "jb.t.abroad":"Ausland",
   "jb.partner":"APMC-Partner",
-  "jb.soon":"Frist bald",
+  "jb.d0":"Letzter Tag",
+  "jb.d1":"Endet morgen",
+  "jb.dn":"Noch {n} Tage",
   "jb.f.start":"Start",
   "jb.f.deadline":"Bewerbung bis",
   "jb.f.pay":"Vergütung",
@@ -1229,7 +1233,9 @@ zh: {
   "jb.t.thesis":"毕业论文",
   "jb.t.abroad":"海外",
   "jb.partner":"APMC 合作伙伴",
-  "jb.soon":"即将截止",
+  "jb.d0":"今天截止",
+  "jb.d1":"明天截止",
+  "jb.dn":"还剩 {n} 天",
   "jb.f.start":"开始时间",
   "jb.f.deadline":"申请截止",
   "jb.f.pay":"薪酬",
@@ -1526,6 +1532,12 @@ function statusTag(st){
   return `<span class="tag shut">${t('reg.closed')}</span>`;
 }
 
+/* Dringlichkeit steht in Worten da, nicht nur als Farbe. Leer, wenn mehr als 14 Tage bleiben. */
+function dueIn(d){
+  const n = Math.round((new Date(d+'T12:00:00') - new Date(new Date().toLocaleDateString('sv')+'T12:00:00'))/864e5);
+  return n<0 || n>14 ? '' : `<span class="due">${n===0?t('jb.d0'):n===1?t('jb.d1'):t('jb.dn').replace('{n}',n)}</span>`;
+}
+
 function renderTimeline(){
   $$('[data-timeline]').forEach(el=>{
     const now = new Date().toISOString().slice(0,10); let marked=false;
@@ -1543,7 +1555,7 @@ function renderTimeline(){
       const link = e.link || (past?'':L.eventCalendar);
       const st = past ? null : signupState(e, now);
       const reg = !st ? '' : st.state==='open'
-        ? `<div class="reg"><a class="btn btn--go" href="${e.signup}" target="_blank" rel="noopener">${e.type==='pro'?t('reg.apply'):t('reg.signup')} →</a>${st.close?`<span class="reg__until">${t('reg.until')} ${fmtDate(st.close)}</span>`:''}</div>`
+        ? `<div class="reg"><a class="btn btn--go" href="${e.signup}" target="_blank" rel="noopener">${e.type==='pro'?t('reg.apply'):t('reg.signup')} →</a>${st.close?`<span class="reg__until">${t('reg.until')} ${fmtDate(st.close)}</span>${dueIn(st.close)}`:''}</div>`
         : '';
       const info = link && !(st && st.state==='open' && link===L.eventCalendar) ? `<a class="more" href="${link}" target="_blank" rel="noopener">${st&&st.state==='open'?t('ev.info'):t('ev.details')}</a>` : (st ? '' : `<span class="soon">${t('ev.soon')}</span>`);
       const action = past ? '' : reg + info + calLinks(e);
@@ -1642,7 +1654,7 @@ function renderPast(){
     const teams = ORG.map(([id,n])=>{
       const sub = (T[lang]&&T[lang]['tm.'+n+'.sub']) || T.en['tm.'+n+'.sub'], h=(H[id]||[])[0];
       return `<li><a class="org__card" href="${onTeams?location.pathname+'#'+id:u('teams.html')+'#'+id}">
-        <span class="org__num">0${n}</span><b class="org__name">${t('tm.'+n+'.t')}</b>
+        <b class="org__name">${t('tm.'+n+'.t')}</b>
         <ul class="org__tags">${t('tm.'+n+'.tags')}</ul>
         ${sub?`<div class="org__subs"><span>${t('org.subs')}</span><ul>${sub}</ul></div>`:''}
         ${h?`<span class="org__head"><img src="${h.photo}" alt="" loading="lazy" width="40" height="40"><span><b>${h.name}</b>${t('org.lead.h')}</span></span>`:''}
@@ -1663,8 +1675,7 @@ function renderPast(){
     const card = (j,idx=0) => {
       const types = (j.types||[]).map(x=>`<span class="tag ${x==='abroad'?'nx':'pro'}">${t('jb.t.'+x)}</span>`).join('');
       let dl = L(j.deadlineNote);
-      if(j.deadline){ const days=Math.round((new Date(j.deadline+'T12:00:00')-new Date())/864e5);
-        dl = fmtDate(j.deadline) + (days<=14?` <span class="jsoon">${t('jb.soon')}</span>`:'') + (j.deadlineNote?`<br><small>${L(j.deadlineNote)}</small>`:''); }
+      if(j.deadline){ dl = fmtDate(j.deadline) + ' ' + dueIn(j.deadline) + (j.deadlineNote?`<br><small>${L(j.deadlineNote)}</small>`:''); }
       const ab = j.abroad ? `<div class="jab"><h4>${t('jb.ab.t')}</h4><dl>${row('jb.ab.visa',L(j.abroad.visa))}${row('jb.ab.housing',L(j.abroad.housing))}${row('jb.ab.flight',L(j.abroad.flight))}${row('jb.ab.support',L(j.abroad.support))}</dl></div>` : '';
       return `<article class="job jin${j.partner?' job--partner':''}" style="--i:${Math.min(idx,8)}">
         <div class="job__head"><div class="job__top">${isNew(j)?`<span class="tag new">${t('jb.new')}</span>`:''}${j.partner?`<span class="tag partner">${t('jb.partner')}</span>`:''}${types}</div>${j.logo?`<img class="job__logo" src="${j.logo}" alt="${j.org}" loading="lazy">`:''}</div>
